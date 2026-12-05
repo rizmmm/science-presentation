@@ -1,7 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Sofia+Sans:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap');
+/* ========================================
+   1. GOOGLE FONTS & GENERAL SETTINGS
+======================================== */
 
-
-/* GENERAL */
+:root {
+    --cream: #f4ead8;
+    --dark: #201b16;
+    --brown: #59402c;
+    --gold: #d6ad70;
+    --muted: #d8c8ae;
+}
 
 * {
     margin: 0;
@@ -12,9 +19,10 @@
 
 body {
     font-family: 'Sofia Sans', sans-serif;
-    color: #fff;
-    background: #1c2922;
+    color: var(--cream);
+    background: #211d18;
     overflow-x: hidden;
+    line-height: 1.6;
 }
 
 a {
@@ -22,8 +30,14 @@ a {
     color: inherit;
 }
 
+section {
+    position: relative;
+}
 
-/* BACKGROUND */
+
+/* ========================================
+   2. PREHISTORIC BACKGROUND
+======================================== */
 
 body::before {
     content: "";
@@ -31,31 +45,178 @@ body::before {
     inset: 0;
     background:
         linear-gradient(
-            rgba(12, 24, 19, 0.52),
-            rgba(12, 24, 19, 0.75)
+            rgba(20, 18, 14, 0.68),
+            rgba(20, 18, 14, 0.82)
         ),
-        url("prehistoric-bg.jpg");
-
-    background-size: cover;
-    background-position: center;
+        url("prehistoric-bg.jpg") center center / cover no-repeat;
     z-index: -1;
 }
 
 
-/* NAVIGATION */
+/* ========================================
+   3. GENERAL TEXT STYLES
+======================================== */
+
+.eyebrow {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 65px;
+}
+
+.section-heading h2 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* ========================================
+   4. GROUP INTRODUCTION
+======================================== */
+
+.team-intro {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 8%;
+    background: rgba(25, 21, 16, 0.25);
+}
+
+.team-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.team-intro h1 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.team-intro h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.team-description {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 550px;
+    margin: 0 auto 40px;
+}
+
+.members-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 950px;
+    margin: 0 auto 40px;
+}
+
+.member-card {
+    flex: 0 1 260px;
+    min-height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: 0.3s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+    background: rgba(214, 173, 112, 0.25);
+    border-color: var(--gold);
+}
+
+
+/* ========================================
+   5. BUTTONS
+======================================== */
+
+.explore-btn {
+    display: inline-block;
+    padding: 15px 28px;
+    margin-top: 15px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: var(--dark);
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   6. HERO SECTION
+======================================== */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 8%;
+    background: rgba(15, 13, 10, 0.2);
+}
 
 .navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 8%;
+    gap: 20px;
 }
 
 .logo {
     font-family: 'Unbounded', sans-serif;
-    font-size: 13px;
-    letter-spacing: 2px;
+    font-size: 0.85rem;
     font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .nav-links {
@@ -64,417 +225,381 @@ body::before {
 }
 
 .nav-links a {
-    font-size: 14px;
-    transition: 0.3s;
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: 0.3s ease;
 }
 
 .nav-links a:hover {
-    color: #d4b77b;
-}
-
-
-/* HERO */
-
-.hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    position: relative;
+    color: var(--gold);
 }
 
 .hero-content {
-    margin: auto;
-    text-align: center;
-    padding: 60px 20px 120px;
-    max-width: 1000px;
+    max-width: 850px;
+    padding-top: 50px;
 }
 
-.eyebrow {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: #d8c69c;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
+.hero-content h1 {
     font-family: 'Luckiest Guy', cursive;
-    font-size: clamp(48px, 8vw, 105px);
-    line-height: 1.1;
-    letter-spacing: 3px;
-    color: #f6e7c6;
-    text-shadow: 4px 5px 0 rgba(0, 0, 0, 0.3);
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    margin-bottom: 25px;
+    text-shadow: 3px 5px 15px rgba(0, 0, 0, 0.5);
 }
 
 .hero-description {
-    max-width: 600px;
-    margin: 25px auto 35px;
-    font-size: 18px;
-    line-height: 1.8;
-    color: #eee9db;
-}
-
-.explore-btn {
-    display: inline-block;
-    padding: 16px 30px;
-    border: 1px solid rgba(255,255,255,0.6);
-    border-radius: 50px;
-    background: rgba(255,255,255,0.12);
-    backdrop-filter: blur(10px);
-    font-family: 'Unbounded', sans-serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-
-.explore-btn:hover {
-    background: #d0b786;
-    color: #25352b;
-    transform: translateY(-5px);
+    max-width: 550px;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 25px;
 }
 
 .scroll-indicator {
     position: absolute;
     bottom: 30px;
-    width: 100%;
-    text-align: center;
+    left: 8%;
     font-family: 'Unbounded', sans-serif;
-    font-size: 10px;
+    font-size: 0.65rem;
     letter-spacing: 3px;
-    color: #ddd2b7;
+    color: var(--gold);
 }
 
 
-/* SECTION HEADINGS */
-
-.timeline-section,
-.dating-section {
-    padding: 110px 8%;
-}
-
-.section-heading {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 85px;
-}
-
-.section-heading h2 {
-    font-family: 'Unbounded', sans-serif;
-    font-size: clamp(25px, 4vw, 42px);
-    margin-bottom: 20px;
-    color: #f3e5c5;
-}
-
-.section-heading > p:last-child {
-    line-height: 1.8;
-    color: #e4e3d9;
-}
-
-
-/* ERA CARDS */
+/* ========================================
+   7. GEOLOGICAL TIMELINE
+======================================== */
 
 .timeline-section {
-    position: relative;
+    padding: 120px 8%;
+    background: rgba(25, 21, 16, 0.72);
 }
 
 .era-card {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    max-width: 1050px;
-    margin: 0 auto 65px;
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 22px;
+    align-items: stretch;
+    max-width: 1200px;
+    margin: 0 auto 55px;
     overflow: hidden;
-    backdrop-filter: blur(12px);
-    transition: transform 0.4s, box-shadow 0.4s;
+    border-radius: 18px;
+    background: rgba(245, 234, 216, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .era-card:hover {
-    transform: scale(1.025);
-    box-shadow: 0 20px 55px rgba(0,0,0,0.35);
+    transform: translateY(-7px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
 
-/* CARD COLORS */
-
-.precambrian {
-    background: rgba(45, 65, 55, 0.78);
-}
-
-.paleozoic {
-    background: rgba(80, 75, 45, 0.78);
-}
-
-.mesozoic {
-    background: rgba(45, 65, 75, 0.78);
-}
-
-.cenozoic {
-    background: rgba(100, 85, 55, 0.78);
-}
-
-
-/* CARD IMAGES */
+/* ========================================
+   8. ERA IMAGES
+======================================== */
 
 .era-image {
     position: relative;
-    min-height: 100%;
+    width: 100%;
+    min-height: 500px;
     overflow: hidden;
 }
 
 .era-image img {
+    display: block;
     width: 100%;
     height: 100%;
     min-height: 500px;
     object-fit: cover;
-    display: block;
-    transition: transform 0.6s;
+    transition: transform 0.6s ease;
 }
 
 .era-card:hover .era-image img {
-    transform: scale(1.08);
+    transform: scale(1.06);
 }
 
 .image-label {
     position: absolute;
-    bottom: 20px;
-    left: 20px;
+    bottom: 25px;
+    left: 25px;
     padding: 10px 15px;
-    background: rgba(0,0,0,0.55);
-    backdrop-filter: blur(8px);
-    border-radius: 30px;
     font-family: 'Unbounded', sans-serif;
-    font-size: 9px;
+    font-size: 0.65rem;
     letter-spacing: 1px;
+    background: rgba(20, 18, 14, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
 }
 
 
-/* CARD CONTENT */
+/* ========================================
+   9. ERA CONTENT
+======================================== */
 
 .era-content {
-    padding: 42px;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .era-number {
     font-family: 'Unbounded', sans-serif;
-    font-size: 10px;
+    font-size: 0.65rem;
     letter-spacing: 2px;
-    color: #d6c39b;
+    color: var(--gold);
+    margin-bottom: 15px;
 }
 
 .era-content h3 {
     font-family: 'Unbounded', sans-serif;
-    font-size: clamp(20px, 3vw, 30px);
-    margin: 18px 0 12px;
-    color: #f5e7c8;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.3;
+    margin-bottom: 10px;
 }
 
 .era-date {
+    font-size: 0.75rem;
     font-weight: 700;
-    font-size: 12px;
     letter-spacing: 1px;
-    color: #dfc99b;
-    margin-bottom: 25px;
+    color: var(--gold);
+    margin-bottom: 20px;
 }
 
 .era-description {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #f0eee4;
-    margin-bottom: 28px;
+    color: var(--muted);
+    margin-bottom: 25px;
 }
 
 
-/* DATING INFO BOXES */
+/* ========================================
+   10. DATING INFORMATION BOXES
+======================================== */
 
 .info-box {
-    padding: 18px;
-    background: rgba(0,0,0,0.19);
-    border-left: 3px solid #d4bd8b;
-    border-radius: 5px;
-    margin-top: 15px;
+    padding: 18px 20px;
+    margin-top: 12px;
+    background: rgba(0, 0, 0, 0.22);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
 }
 
 .info-box h4 {
     font-family: 'Unbounded', sans-serif;
-    font-size: 11px;
-    color: #e9d2a3;
-    margin-bottom: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 8px;
 }
 
 .info-box p {
-    font-size: 14px;
-    line-height: 1.7;
-    color: #eeeae0;
+    font-size: 0.9rem;
+    color: var(--muted);
 }
 
 
-/* DATING METHODS */
+/* ========================================
+   11. DATING METHODS SECTION
+======================================== */
 
 .dating-section {
-    background: rgba(14, 26, 20, 0.55);
-    backdrop-filter: blur(8px);
+    padding: 120px 8%;
+    background: rgba(31, 25, 18, 0.88);
 }
 
 .dating-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
-    max-width: 1000px;
+    max-width: 1050px;
     margin: auto;
 }
 
 .dating-card {
     padding: 40px;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.09);
-    transition: 0.3s;
+    border-radius: 15px;
+    background: rgba(245, 234, 216, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: 0.3s ease;
 }
 
 .dating-card:hover {
-    transform: translateY(-10px);
-    background: rgba(255,255,255,0.15);
+    transform: translateY(-7px);
+    background: rgba(245, 234, 216, 0.14);
 }
 
 .dating-icon {
-    font-family: 'Luckiest Guy', cursive;
-    font-size: 40px;
-    color: #d8bd8c;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 25px;
+    font-family: 'Unbounded', sans-serif;
+    color: var(--dark);
+    background: var(--gold);
+    border-radius: 50%;
 }
 
 .dating-card h3 {
     font-family: 'Unbounded', sans-serif;
-    font-size: 20px;
-    margin: 20px 0 12px;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
 }
 
 .dating-subtitle {
+    color: var(--gold);
     font-family: 'Unbounded', sans-serif;
-    font-size: 10px;
-    color: #d9c18e;
+    font-size: 0.65rem;
     letter-spacing: 2px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
-.dating-card p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #eeeae0;
+.dating-card > p:not(.dating-subtitle) {
+    color: var(--muted);
+    margin-bottom: 20px;
 }
 
 .dating-card ul {
     padding-left: 20px;
-    margin: 20px 0;
-    line-height: 2;
-    font-size: 14px;
+    color: var(--muted);
+}
+
+.dating-card li {
+    margin-bottom: 10px;
 }
 
 .dating-note {
+    margin-top: 25px;
     padding: 15px;
-    background: rgba(0,0,0,0.2);
+    font-size: 0.85rem;
+    color: var(--gold);
+    background: rgba(0, 0, 0, 0.2);
     border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.7;
-    color: #e4d0a6;
 }
 
 
-/* CONNECTION BOX */
+/* ========================================
+   12. CONNECTION BOX
+======================================== */
 
 .connection-box {
-    max-width: 900px;
-    margin: 65px auto 0;
+    max-width: 1050px;
+    margin: 50px auto 0;
     padding: 40px;
     text-align: center;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 18px;
-    background: rgba(255,255,255,0.08);
+    background: rgba(214, 173, 112, 0.12);
+    border: 1px solid rgba(214, 173, 112, 0.35);
+    border-radius: 15px;
 }
 
 .connection-box h3 {
     font-family: 'Unbounded', sans-serif;
-    font-size: 19px;
-    margin-bottom: 20px;
-    color: #f0d8a6;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--gold);
 }
 
 .connection-box p {
-    line-height: 1.9;
-    color: #eeeae0;
+    max-width: 800px;
+    margin: auto;
+    color: var(--muted);
 }
 
 
-/* FOOTER */
+/* ========================================
+   13. FOOTER
+======================================== */
 
 footer {
-    padding: 75px 20px 30px;
+    padding: 75px 8% 30px;
     text-align: center;
-    background: rgba(10,20,15,0.8);
+    background: rgba(15, 13, 10, 0.95);
 }
 
 footer h2 {
     font-family: 'Luckiest Guy', cursive;
-    font-size: 40px;
-    color: #f0dfbd;
+    font-size: clamp(2rem, 5vw, 3.5rem);
     margin-bottom: 15px;
 }
 
-footer p {
-    color: #d9d7ce;
-    line-height: 1.8;
+footer > p {
+    color: var(--muted);
 }
 
 footer a {
     display: inline-block;
-    margin: 30px 0;
+    margin: 25px 0;
     padding: 12px 22px;
-    border: 1px solid #d8bd8c;
-    border-radius: 30px;
     font-family: 'Unbounded', sans-serif;
-    font-size: 10px;
-    transition: 0.3s;
+    font-size: 0.7rem;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    transition: 0.3s ease;
 }
 
 footer a:hover {
-    background: #d8bd8c;
-    color: #1c2922;
+    color: var(--dark);
+    background: var(--gold);
 }
 
 .copyright {
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-top: 30px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
 }
 
 
-/* RESPONSIVE DESIGN */
+/* ========================================
+   14. MOBILE RESPONSIVENESS
+======================================== */
 
 @media (max-width: 800px) {
 
-    .navbar {
-        padding: 22px 5%;
+    .team-intro {
+        padding: 80px 6%;
     }
 
-    .logo {
-        font-size: 10px;
+    .members-grid {
+        gap: 10px;
+    }
+
+    .member-card {
+        flex: 1 1 100%;
+    }
+
+    .navbar {
+        padding: 20px 6%;
+        flex-direction: column;
     }
 
     .nav-links {
-        gap: 15px;
+        gap: 18px;
     }
 
-    .nav-links a {
-        font-size: 12px;
+    .hero {
+        padding: 120px 7% 80px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.8rem, 11vw, 4.5rem);
     }
 
     .timeline-section,
     .dating-section {
-        padding: 80px 5%;
+        padding: 85px 6%;
     }
 
     .era-card {
         grid-template-columns: 1fr;
+    }
+
+    .era-image {
+        min-height: 300px;
     }
 
     .era-image img {
@@ -483,121 +608,60 @@ footer a:hover {
     }
 
     .era-content {
-        padding: 30px;
+        padding: 30px 25px;
     }
 
     .dating-container {
         grid-template-columns: 1fr;
     }
 
-    .hero h1 {
-        font-size: 52px;
-    }
-}
-
-
-@media (max-width: 480px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .hero-description {
-        font-size: 15px;
-    }
-
-    .era-content {
-        padding: 23px;
-    }
-
     .dating-card {
-        padding: 28px;
+        padding: 30px;
     }
 
     .connection-box {
+        padding: 30px 22px;
+    }
+
+    .scroll-indicator {
+        left: 7%;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .logo {
+        font-size: 0.7rem;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 0.78rem;
+    }
+
+    .team-intro h1 {
+        font-size: 2.7rem;
+    }
+
+    .team-intro h2 {
+        font-size: 0.85rem;
+    }
+
+    .member-card {
+        font-size: 0.85rem;
+    }
+
+    .era-content {
+        padding: 25px 20px;
+    }
+
+    .dating-card {
         padding: 25px;
     }
-/* SCROLL ANIMATIONS */
 
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
 }
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.nav-links a.active {
-    color: #d4b77b;
-}
-.team-intro {
-    min-height: 100vh;
-    padding: 90px 8%;
-    background: rgba(13, 25, 19, 0.65);
-    backdrop-filter: blur(5px);
-    text-align: center;
-}
-
-.team-container {
-    max-width: 1100px;
-    margin: auto;
-}
-
-.team-intro h1 {
-    font-family: 'Luckiest Guy', cursive;
-    font-size: clamp(45px, 7vw, 75px);
-    color: #f6e7c6;
-    margin: 15px 0;
-}
-
-.team-intro h2 {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 16px;
-    color: #d8c69c;
-    letter-spacing: 2px;
-}
-
-.team-description {
-    margin: 20px auto 50px;
-    color: #eee9db;
-    line-height: 1.8;
-}
-
-.members-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 50px;
-}
-
-.member-card {
-    padding: 23px 15px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 12px;
-    backdrop-filter: blur(10px);
-    font-family: 'Unbounded', sans-serif;
-    font-size: 12px;
-    color: #f5e7c8;
-    transition: 0.3s;
-}
-
-.member-card:hover {
-    transform: translateY(-5px);
-    background: rgba(255,255,255,0.2);
-}
-
-@media (max-width: 600px) {
-    .members-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
