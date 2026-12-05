@@ -538,4 +538,66 @@ footer a:hover {
 .nav-links a.active {
     color: #d4b77b;
 }
+.team-intro {
+    min-height: 100vh;
+    padding: 90px 8%;
+    background: rgba(13, 25, 19, 0.65);
+    backdrop-filter: blur(5px);
+    text-align: center;
+}
+
+.team-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.team-intro h1 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: clamp(45px, 7vw, 75px);
+    color: #f6e7c6;
+    margin: 15px 0;
+}
+
+.team-intro h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    color: #d8c69c;
+    letter-spacing: 2px;
+}
+
+.team-description {
+    margin: 20px auto 50px;
+    color: #eee9db;
+    line-height: 1.8;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 50px;
+}
+
+.member-card {
+    padding: 23px 15px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    color: #f5e7c8;
+    transition: 0.3s;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.2);
+}
+
+@media (max-width: 600px) {
+    .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 
